@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f1ecdd;
-  --color-paper-2: #e8e2cf;
-  --color-cream: #fbf8ef;
-  --color-ink: #1e2b22;
-  --color-ink-soft: #4b574e;
-  --color-moss: #5b7a5c;
-  --color-moss-deep: #3c5a40;
-  --color-clay: #c1734f;
-  --color-soil: #241f17;
-  --color-soil-2: #312a1f;
+  --color-paper: #0a0a0a;
+  --color-paper-2: #0f110d;
+  --color-cream: #edf1e4;
+  --color-ink: #e9ede1;
+  --color-ink-soft: #98a294;
+  --color-moss: #7fae72;
+  --color-moss-deep: #57ae62;
+  --color-clay: #d08b5c;
+  --color-soil: #14160f;
+  --color-soil-2: #1c1f15;
+  --color-card: #161a12;
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --breakpoint-xs: 30rem;
@@ -29,7 +30,7 @@ body {
 
 ::selection {
   background: var(--color-moss);
-  color: var(--color-cream);
+  color: #0a0a0a;
 }
 
 section[id] {
@@ -87,7 +88,7 @@ section[id] {
   pointer-events: none;
 }
 
-/* Subtle paper grain, like a printed field journal */
+/* Subtle film grain */
 .grain {
   position: relative;
 }

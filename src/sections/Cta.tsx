@@ -3,9 +3,13 @@ import Sprig from '../components/Sprig'
 
 export default function Cta() {
   return (
-    <section id="cta" className="relative overflow-hidden bg-soil px-5 py-28 text-cream sm:px-8 sm:py-36">
-      <Sprig className="pointer-events-none absolute -left-10 -top-14 h-56 w-44 -rotate-12 text-moss/25" />
-      <Sprig className="pointer-events-none absolute -bottom-16 -right-8 h-56 w-44 rotate-[150deg] text-moss/20" />
+    <section id="cta" className="relative overflow-hidden border-t border-white/5 bg-soil px-5 py-28 text-cream sm:px-8 sm:py-36">
+      <Sprig className="pointer-events-none absolute -left-10 -top-14 h-56 w-44 -rotate-12 text-moss/30" />
+      <Sprig className="pointer-events-none absolute -bottom-16 -right-8 h-56 w-44 rotate-[150deg] text-moss/25" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-moss/[0.08] blur-3xl"
+      />
 
       <Reveal className="relative mx-auto max-w-3xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-moss">Your turn</p>
@@ -19,7 +23,7 @@ export default function Cta() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <a
             href="#top"
-            className="rounded-full bg-cream px-7 py-3.5 text-sm font-semibold text-soil transition-all hover:-translate-y-0.5 hover:bg-white"
+            className="rounded-full bg-moss px-7 py-3.5 text-sm font-semibold text-[#0a0a0a] transition-all hover:-translate-y-0.5 hover:bg-cream"
           >
             Begin your profile
           </a>

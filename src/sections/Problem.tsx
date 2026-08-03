@@ -22,8 +22,12 @@ const shifters = [
 
 export default function Problem() {
   return (
-    <section id="why" className="border-t border-ink/10 bg-paper-2 px-5 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="why" className="relative overflow-hidden border-t border-white/5 bg-paper-2 px-5 py-24 sm:px-8 sm:py-32">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[-12%] top-16 h-[26rem] w-[26rem] rounded-full bg-moss/[0.06] blur-3xl"
+      />
+      <div className="relative mx-auto max-w-6xl">
         <SectionHead index="01" kicker="Why micro-climate matters">
           A frost date is a county-wide <em className="italic">rumor</em>.
         </SectionHead>
@@ -52,7 +56,7 @@ export default function Problem() {
         <div className="mt-20 grid gap-6 md:grid-cols-3">
           {shifters.map(({ glyph: Glyph, title, body }, i) => (
             <Reveal key={title} delay={i * 100}>
-              <div className="group h-full rounded-sm border border-ink/10 bg-cream p-7 transition-all duration-300 hover:-translate-y-1 hover:border-moss/40 hover:shadow-[0_16px_40px_-20px_rgba(59,90,64,0.35)]">
+              <div className="group h-full rounded-sm border border-white/10 bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-moss/50 hover:shadow-[0_20px_50px_-20px_rgba(127,174,114,0.25)]">
                 <Glyph className="h-9 w-9 text-moss-deep" />
                 <h3 className="mt-6 font-display text-xl text-ink">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">{body}</p>

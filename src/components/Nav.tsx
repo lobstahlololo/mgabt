@@ -8,16 +8,13 @@ const links = [
   { href: '#cta', label: 'Reach Us' },
 ]
 
-function LeafMark({ light }: { light: boolean }) {
+function LeafMark() {
   return (
     <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-      <path
-        d="M27 4C14.6 4 6 12 6 24.3c0 1.2.1 2.3.4 3.4C17.5 25 25.3 17.8 27 4Z"
-        fill={light ? '#ffffff' : '#5b7a5c'}
-      />
+      <path d="M27 4C14.6 4 6 12 6 24.3c0 1.2.1 2.3.4 3.4C17.5 25 25.3 17.8 27 4Z" fill="#ffffff" />
       <path
         d="M6.5 27.4c4.8-3.8 9.3-6.6 15-7.6"
-        stroke={light ? '#0a0a0a' : '#f1ecdd'}
+        stroke="#0a0a0a"
         strokeWidth="1.4"
         strokeLinecap="round"
         fill="none"
@@ -27,11 +24,11 @@ function LeafMark({ light }: { light: boolean }) {
 }
 
 export default function Nav() {
-  const [overHero, setOverHero] = useState(true)
+  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setOverHero(window.scrollY < window.innerHeight - 96)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -47,12 +44,12 @@ export default function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        overHero ? 'bg-transparent' : 'bg-paper/85 backdrop-blur-md'
+        scrolled ? 'border-b border-white/5 bg-[#0a0a0a]/70 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
       <div className="flex items-center justify-between px-5 py-4 sm:px-6">
         <a href="#top" aria-label="MicroGrow home" className="transition-opacity hover:opacity-80">
-          <LeafMark light={overHero} />
+          <LeafMark />
         </a>
 
         {/* Desktop center pill nav */}
@@ -61,9 +58,7 @@ export default function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                overHero ? 'text-white/70 hover:text-white' : 'text-ink-soft hover:text-ink'
-              }`}
+              className="rounded-full px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:text-white"
             >
               {l.label}
             </a>
@@ -73,9 +68,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <a
             href="#cta"
-            className={`hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all md:flex ${
-              overHero ? 'liquid-glass text-white' : 'bg-soil text-cream hover:bg-moss-deep'
-            }`}
+            className="liquid-glass hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 md:flex"
           >
             <span className="h-2 w-2 rounded-full bg-green-400" aria-hidden="true" />
             Start Your Yard
@@ -84,18 +77,10 @@ export default function Nav() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className={`flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full transition-colors md:hidden ${
-              overHero ? 'liquid-glass' : 'border border-ink/15 bg-paper/60'
-            }`}
+            className="liquid-glass flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full md:hidden"
           >
-            <span
-              className={`h-[1.5px] w-5 transition-colors ${overHero ? 'bg-white' : 'bg-ink'}`}
-              aria-hidden="true"
-            />
-            <span
-              className={`h-[1.5px] w-3.5 transition-colors ${overHero ? 'bg-white' : 'bg-ink'}`}
-              aria-hidden="true"
-            />
+            <span className="h-[1.5px] w-5 bg-white" aria-hidden="true" />
+            <span className="h-[1.5px] w-3.5 bg-white" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -107,7 +92,7 @@ export default function Nav() {
         }`}
       >
         <div className="flex items-center justify-between">
-          <LeafMark light />
+          <LeafMark />
           <button
             type="button"
             onClick={() => setOpen(false)}

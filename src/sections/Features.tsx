@@ -37,8 +37,12 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="what" className="border-t border-ink/10 bg-paper-2 px-5 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="what" className="relative overflow-hidden border-t border-white/5 bg-paper-2 px-5 py-24 sm:px-8 sm:py-32">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[-10%] bottom-10 h-[26rem] w-[26rem] rounded-full bg-moss/[0.05] blur-3xl"
+      />
+      <div className="relative mx-auto max-w-6xl">
         <SectionHead index="03" kicker="What you get">
           Everything a good neighbor would tell you, <em className="italic">written down</em>.
         </SectionHead>
@@ -46,8 +50,8 @@ export default function Features() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ glyph: Glyph, title, body }, i) => (
             <Reveal key={title} delay={(i % 3) * 90}>
-              <div className="group h-full rounded-sm border border-ink/10 bg-cream p-7 transition-all duration-300 hover:-translate-y-1 hover:border-moss/40 hover:shadow-[0_16px_40px_-20px_rgba(59,90,64,0.35)]">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-moss/25 bg-moss/10 text-moss-deep transition-colors duration-300 group-hover:bg-moss group-hover:text-cream">
+              <div className="group h-full rounded-sm border border-white/10 bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-moss/50 hover:shadow-[0_20px_50px_-20px_rgba(127,174,114,0.25)]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-moss/30 bg-moss/10 text-moss-deep transition-colors duration-300 group-hover:bg-moss group-hover:text-[#0a0a0a]">
                   <Glyph className="h-5 w-5" />
                 </div>
                 <h3 className="mt-6 font-display text-xl text-ink">{title}</h3>
