@@ -47,13 +47,13 @@ export default function Nav() {
         scrolled ? 'border-b border-white/5 bg-[#0a0a0a]/70 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
-      <div className="flex items-center justify-between px-5 py-4 sm:px-6">
-        <a href="#top" aria-label="MicroGrow home" className="transition-opacity hover:opacity-80">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center px-5 py-4 sm:px-6">
+        <a href="#top" aria-label="MicroGrow home" className="justify-self-start transition-opacity hover:opacity-80">
           <LeafMark />
         </a>
 
-        {/* Desktop center pill nav */}
-        <nav className="liquid-glass absolute left-1/2 top-4 hidden -translate-x-1/2 items-center gap-1 rounded-full p-1.5 md:flex">
+        {/* Desktop center pill nav — sits in the grid's auto track, so it stays dead-center and can never overlap the CTA */}
+        <nav className="liquid-glass hidden items-center gap-1 rounded-full p-1.5 md:flex">
           {links.map((l) => (
             <a
               key={l.href}
@@ -65,7 +65,7 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-end gap-3">
           <a
             href="https://garden-thing.vercel.app/"
             target="_blank"
