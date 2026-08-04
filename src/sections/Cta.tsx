@@ -22,7 +22,9 @@ export default function Cta() {
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <a
-            href="#top"
+            href="https://garden-thing.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full bg-moss px-7 py-3.5 text-sm font-semibold text-[#0a0a0a] transition-all hover:-translate-y-0.5 hover:bg-cream"
           >
             Begin your profile

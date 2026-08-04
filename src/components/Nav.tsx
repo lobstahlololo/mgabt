@@ -67,7 +67,9 @@ export default function Nav() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#cta"
+            href="https://garden-thing.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="liquid-glass hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 lg:flex"
           >
             <span className="h-2 w-2 rounded-full bg-green-400" aria-hidden="true" />
@@ -128,7 +130,9 @@ export default function Nav() {
         </nav>
 
         <a
-          href="#cta"
+          href="https://garden-thing.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={() => setOpen(false)}
           style={{ transitionDelay: open ? '430ms' : '0ms' }}
           className={`liquid-glass mt-auto flex items-center justify-center gap-2.5 rounded-full px-6 py-4 text-sm font-medium text-white transition-all duration-500 ${
