@@ -68,7 +68,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <a
             href="#cta"
-            className="liquid-glass hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 md:flex"
+            className="liquid-glass hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 lg:flex"
           >
             <span className="h-2 w-2 rounded-full bg-green-400" aria-hidden="true" />
             Start Your Yard
@@ -77,7 +77,7 @@ export default function Nav() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className="liquid-glass flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full md:hidden"
+            className="liquid-glass flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full lg:hidden"
           >
             <span className="h-[1.5px] w-5 bg-white" aria-hidden="true" />
             <span className="h-[1.5px] w-3.5 bg-white" aria-hidden="true" />
@@ -87,7 +87,7 @@ export default function Nav() {
 
       {/* Mobile fullscreen menu */}
       <div
-        className={`fixed inset-0 top-0 z-[55] flex flex-col bg-[#0a0a0a] px-6 pb-10 pt-6 transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 top-0 z-[55] flex flex-col bg-[#0a0a0a] px-6 pb-10 pt-6 transition-opacity duration-300 lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
