@@ -56,10 +56,14 @@ export default function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'border-b border-white/5 bg-[#0a0a0a]/70 backdrop-blur-md' : 'bg-transparent'
+        scrolled ? 'nav-solid' : 'bg-transparent'
       }`}
     >
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center px-5 py-4 sm:px-6">
+      <div
+        className={`grid grid-cols-[1fr_auto_1fr] items-center px-5 transition-all duration-300 sm:px-6 ${
+          scrolled ? 'py-3' : 'py-4'
+        }`}
+      >
         <a href="#top" aria-label="MicroGrow home" className="justify-self-start transition-opacity hover:opacity-80">
           <LeafMark />
         </a>
@@ -72,8 +76,8 @@ export default function Nav() {
               href={l.href}
               className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
                 active === l.href
-                  ? 'bg-white/10 text-white'
-                  : 'text-white/70 hover:bg-white/5 hover:text-white'
+                  ? 'bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                  : 'text-white/70 hover:bg-white/[0.07] hover:text-white active:scale-[0.97]'
               }`}
             >
               {l.label}
@@ -86,7 +90,7 @@ export default function Nav() {
             href="https://garden-thing.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="liquid-glass hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 lg:flex"
+            className="liquid-glass hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:scale-[1.03] hover:opacity-90 active:scale-[0.98] lg:flex"
           >
             <span className="h-2 w-2 rounded-full bg-green-400" aria-hidden="true" />
             Start Your Yard
@@ -105,7 +109,7 @@ export default function Nav() {
 
       {/* Mobile fullscreen menu */}
       <div
-        className={`fixed inset-0 top-0 z-[55] flex flex-col bg-[#0a0a0a] px-6 pb-10 pt-6 transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 top-0 z-[55] flex flex-col bg-[linear-gradient(180deg,#0a0a0a_0%,#0c0f0a_100%)] px-6 pb-10 pt-6 transition-opacity duration-300 lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
@@ -136,7 +140,7 @@ export default function Nav() {
                 transitionDelay: open ? `${100 + i * 60}ms` : '0ms',
                 transitionTimingFunction: 'cubic-bezier(0.77, 0, 0.18, 1)',
               }}
-              className={`text-3xl font-medium transition-all duration-500 sm:text-4xl ${
+              className={`text-3xl font-medium transition-all duration-500 hover:text-moss sm:text-4xl ${
                 active === l.href ? 'text-moss' : 'text-white/90'
               } ${open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
             >

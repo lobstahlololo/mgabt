@@ -26,14 +26,14 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section id="how" className="border-t border-ink/10 bg-paper px-5 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+    <section id="how" className="border-t border-ink/10 bg-paper px-5 py-28 sm:px-8 sm:py-36">
+      <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHead index="02" kicker="How it works">
             From town record to <em className="italic">your</em> ground, in four steps.
           </SectionHead>
           <Reveal delay={120}>
-            <p className="mt-7 max-w-md text-lg leading-relaxed text-ink-soft">
+            <p className="measure mt-8 text-lg leading-relaxed text-ink-soft">
               The whole process takes about ten minutes — most of it spent looking out the window, or better, walking
               the yard. The result is a calendar that treats your garden like the specific place it is.
             </p>
@@ -43,13 +43,13 @@ export default function HowItWorks() {
         <div className="divide-y divide-ink/10 border-y border-ink/10">
           {steps.map((step, i) => (
             <Reveal key={step.n} delay={i * 90}>
-              <div className="group flex gap-6 py-9 sm:gap-10">
-                <span className="font-display text-3xl italic text-moss transition-transform duration-300 group-hover:-translate-y-1 sm:text-4xl">
+              <div className="group flex items-start gap-6 py-10 sm:gap-10">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-moss/25 bg-moss/[0.07] font-display text-base italic text-moss transition-all duration-300 group-hover:border-moss/60 group-hover:bg-moss group-hover:text-paper sm:h-14 sm:w-14">
                   {step.n}
                 </span>
                 <div>
                   <h3 className="font-display text-2xl text-ink">{step.title}</h3>
-                  <p className="mt-3 max-w-xl leading-relaxed text-ink-soft">{step.body}</p>
+                  <p className="measure mt-3 leading-relaxed text-ink-soft">{step.body}</p>
                 </div>
               </div>
             </Reveal>

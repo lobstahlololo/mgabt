@@ -14,6 +14,8 @@ const FRONT_VIDEO =
 const OVERLAY_IMAGE =
   'https://soft-zoom-63098134.figma.site/_assets/v11/3f10f1876e118f72a396e05a6c2d099569478272.png'
 
+const PRODUCT_URL = 'https://garden-thing.vercel.app/'
+
 /** Layer 1 — repeating 48px grid that parallax-shifts with the cursor (eased 0.06). */
 function GridLayer() {
   const ref = useRef<HTMLDivElement>(null)
@@ -152,6 +154,7 @@ export default function Landing() {
   const gridWrapRef = useRef<HTMLDivElement>(null)
   const bgWrapRef = useRef<HTMLDivElement>(null)
   const wordWrapRef = useRef<HTMLDivElement>(null)
+  const ctaWrapRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLImageElement>(null)
   const videoWrapRef = useRef<HTMLDivElement>(null)
   const cueRef = useRef<HTMLDivElement>(null)
@@ -182,6 +185,10 @@ export default function Landing() {
         wordWrapRef.current.style.transform = `translate3d(0, ${ease * 120}px, 0) scale(${1 + ease * 0.05})`
         wordWrapRef.current.style.opacity = `${1 - ease}`
       }
+      if (ctaWrapRef.current) {
+        ctaWrapRef.current.style.transform = `translate3d(0, ${ease * 110}px, 0)`
+        ctaWrapRef.current.style.opacity = `${1 - ease}`
+      }
       if (overlayRef.current) overlayRef.current.style.opacity = `${1 - ease * 0.6}`
       if (videoWrapRef.current) videoWrapRef.current.style.opacity = `${1 - ease}`
       if (cueRef.current) cueRef.current.style.opacity = `${Math.max(0, 1 - p * 2)}`
@@ -196,7 +203,7 @@ export default function Landing() {
       <ScrollProgress />
       <Nav />
       <main>
-        {/* Layers 1–5 — full-viewport hero */}
+        {/* Layers 1–7 — full-viewport cinematic hero */}
         <section
           id="top"
           className="font-helvetica-neue relative h-screen w-full overflow-hidden bg-black"
@@ -213,11 +220,21 @@ export default function Landing() {
             />
           </div>
 
+          {/* Atmosphere — top scrim for nav legibility + soft vignette for depth */}
+          <div
+            className="pointer-events-none absolute inset-0 z-[15]"
+            style={{
+              background:
+                'linear-gradient(to bottom, rgba(0,0,0,0.55), transparent 38%), radial-gradient(120% 100% at 50% 42%, transparent 52%, rgba(0,0,0,0.55) 100%)',
+            }}
+            aria-hidden="true"
+          />
+
           <div
             ref={wordWrapRef}
-            className="absolute inset-x-0 top-20 z-20 text-center will-change-transform sm:top-28 md:top-32"
+            className="absolute inset-x-0 top-16 z-20 text-center will-change-transform sm:top-24 md:top-28"
           >
-            <h1 className="hero-word font-instrument-serif whitespace-nowrap text-[4.5rem] uppercase leading-[0.9] text-white xs:text-[5.5rem] sm:text-[10rem] md:text-[13rem] lg:text-[16rem]">
+            <h1 className="hero-word hero-title font-instrument-serif whitespace-nowrap uppercase text-white">
               MicroGrow
             </h1>
           </div>
@@ -234,10 +251,39 @@ export default function Landing() {
             <SpotlightReveal />
           </div>
 
+          {/* Bottom fade — blends the hero into the first section */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[31] h-44 bg-gradient-to-t from-[#0a0a0a]/90 via-[#0a0a0a]/25 to-transparent"
+            aria-hidden="true"
+          />
+
+          {/* Hero CTA — above the video reveal so it always reads */}
+          <div
+            ref={ctaWrapRef}
+            className="pointer-events-none absolute inset-x-0 top-[56%] z-40 px-5 text-center will-change-transform"
+          >
+            <p className="hero-fade-late text-xs font-medium uppercase tracking-[0.3em] text-white/60">
+              The dynamic micro-climate gardening assistant
+            </p>
+            <div className="hero-fade-late mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
+              <a
+                href={PRODUCT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary pointer-events-auto px-6 py-3 text-sm"
+              >
+                Start Your Yard
+              </a>
+              <a href="#why" className="btn btn-secondary pointer-events-auto px-6 py-3 text-sm">
+                Read the science
+              </a>
+            </div>
+          </div>
+
           {/* Scroll cue — invites the visitor down into the story */}
           <div
             ref={cueRef}
-            className="pointer-events-none absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-3"
+            className="pointer-events-none absolute bottom-10 left-1/2 z-[32] flex -translate-x-1/2 flex-col items-center gap-3"
           >
             <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-white/50">Scroll</span>
             <span className="relative block h-10 w-px overflow-hidden bg-white/20" aria-hidden="true">

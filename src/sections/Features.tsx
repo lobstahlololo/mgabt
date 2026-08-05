@@ -38,8 +38,11 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="what" className="relative overflow-hidden border-t border-white/5 bg-paper-2 px-5 py-24 sm:px-8 sm:py-32">
-      <Parallax speed={0.05} className="pointer-events-none absolute left-[-10%] bottom-10">
+    <section
+      id="what"
+      className="relative overflow-hidden border-t border-white/5 bg-paper-2 px-5 py-28 sm:px-8 sm:py-36"
+    >
+      <Parallax speed={0.05} className="pointer-events-none absolute bottom-10 left-[-10%]">
         <div aria-hidden="true" className="h-[26rem] w-[26rem] rounded-full bg-moss/[0.05] blur-3xl" />
       </Parallax>
       <div className="relative mx-auto max-w-6xl">
@@ -47,14 +50,14 @@ export default function Features() {
           Everything a good neighbor would tell you, <em className="italic">written down</em>.
         </SectionHead>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {features.map(({ glyph: Glyph, title, body }, i) => (
             <Reveal key={title} delay={(i % 3) * 90}>
-              <div className="group h-full rounded-sm border border-white/10 bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-moss/50 hover:shadow-[0_20px_50px_-20px_rgba(127,174,114,0.25)]">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-moss/30 bg-moss/10 text-moss-deep transition-colors duration-300 group-hover:bg-moss group-hover:text-[#0a0a0a]">
+              <div className="card-surface group h-full p-8">
+                <div className="flex h-12 w-12 items-center justify-center rounded-md border border-moss/25 bg-moss/10 text-moss-deep transition-all duration-300 group-hover:border-moss group-hover:bg-moss group-hover:text-paper group-hover:shadow-glow">
                   <Glyph className="h-5 w-5" />
                 </div>
-                <h3 className="mt-6 font-display text-xl text-ink">{title}</h3>
+                <h3 className="mt-7 font-display text-xl text-ink">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">{body}</p>
               </div>
             </Reveal>
@@ -62,10 +65,13 @@ export default function Features() {
         </div>
 
         <Reveal delay={120} from="blur">
-          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-ink-soft">
-            The wildlife panel leans on the <span className="font-medium text-ink">iNaturalist</span> community's
-            observations; the plant helper is powered by <span className="font-medium text-ink">Gemini</span>.
-            Everything else runs on public climate records and the math of your own yard.
+          <p className="glass-panel mt-12 flex items-start gap-3 p-5 text-sm leading-relaxed text-ink-soft sm:p-6">
+            <SparkGlyph className="mt-0.5 h-4 w-4 shrink-0 text-moss" />
+            <span>
+              The wildlife panel leans on the <span className="font-medium text-ink">iNaturalist</span> community's
+              observations; the plant helper is powered by <span className="font-medium text-ink">Gemini</span>.
+              Everything else runs on public climate records and the math of your own yard.
+            </span>
           </p>
         </Reveal>
       </div>

@@ -27,7 +27,7 @@ export default function ScrollProgress() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]" aria-hidden="true">
       <div
-        className="h-full origin-left bg-gradient-to-r from-moss-deep to-moss"
+        className="h-full origin-left bg-gradient-to-r from-moss-deep via-moss to-moss shadow-[0_0_12px_rgba(102,194,115,0.45)]"
         style={{ transform: `scaleX(${progress})`, willChange: 'transform' }}
       />
     </div>
