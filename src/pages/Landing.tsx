@@ -14,8 +14,6 @@ const FRONT_VIDEO =
 const OVERLAY_IMAGE =
   'https://soft-zoom-63098134.figma.site/_assets/v11/3f10f1876e118f72a396e05a6c2d099569478272.png'
 
-const PRODUCT_URL = 'https://garden-thing.vercel.app/'
-
 /** Layer 1 — repeating 48px grid that parallax-shifts with the cursor (eased 0.06). */
 function GridLayer() {
   const ref = useRef<HTMLDivElement>(null)
@@ -154,7 +152,6 @@ export default function Landing() {
   const gridWrapRef = useRef<HTMLDivElement>(null)
   const bgWrapRef = useRef<HTMLDivElement>(null)
   const wordWrapRef = useRef<HTMLDivElement>(null)
-  const ctaWrapRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLImageElement>(null)
   const videoWrapRef = useRef<HTMLDivElement>(null)
   const cueRef = useRef<HTMLDivElement>(null)
@@ -184,10 +181,6 @@ export default function Landing() {
       if (wordWrapRef.current) {
         wordWrapRef.current.style.transform = `translate3d(0, ${ease * 120}px, 0) scale(${1 + ease * 0.05})`
         wordWrapRef.current.style.opacity = `${1 - ease}`
-      }
-      if (ctaWrapRef.current) {
-        ctaWrapRef.current.style.transform = `translate3d(0, ${ease * 110}px, 0)`
-        ctaWrapRef.current.style.opacity = `${1 - ease}`
       }
       if (overlayRef.current) overlayRef.current.style.opacity = `${1 - ease * 0.6}`
       if (videoWrapRef.current) videoWrapRef.current.style.opacity = `${1 - ease}`
@@ -256,29 +249,6 @@ export default function Landing() {
             className="pointer-events-none absolute inset-x-0 bottom-0 z-[31] h-44 bg-gradient-to-t from-[#0a0a0a]/90 via-[#0a0a0a]/25 to-transparent"
             aria-hidden="true"
           />
-
-          {/* Hero CTA — above the video reveal so it always reads */}
-          <div
-            ref={ctaWrapRef}
-            className="pointer-events-none absolute inset-x-0 top-[56%] z-40 px-5 text-center will-change-transform"
-          >
-            <p className="hero-fade-late text-xs font-medium uppercase tracking-[0.3em] text-white/60">
-              The dynamic micro-climate gardening assistant
-            </p>
-            <div className="hero-fade-late mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
-              <a
-                href={PRODUCT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary pointer-events-auto px-6 py-3 text-sm"
-              >
-                Start Your Yard
-              </a>
-              <a href="#why" className="btn btn-secondary pointer-events-auto px-6 py-3 text-sm">
-                Read the science
-              </a>
-            </div>
-          </div>
 
           {/* Scroll cue — invites the visitor down into the story */}
           <div
