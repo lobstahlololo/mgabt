@@ -1,4 +1,5 @@
 import Reveal from '../components/Reveal'
+import Parallax from '../components/Parallax'
 import SectionHead from '../components/SectionHead'
 import { PinGlyph, LayersGlyph, CalendarGlyph, PawGlyph, SparkGlyph, SyncGlyph } from '../components/glyphs'
 
@@ -38,10 +39,9 @@ const features = [
 export default function Features() {
   return (
     <section id="what" className="relative overflow-hidden border-t border-white/5 bg-paper-2 px-5 py-24 sm:px-8 sm:py-32">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[-10%] bottom-10 h-[26rem] w-[26rem] rounded-full bg-moss/[0.05] blur-3xl"
-      />
+      <Parallax speed={0.05} className="pointer-events-none absolute left-[-10%] bottom-10">
+        <div aria-hidden="true" className="h-[26rem] w-[26rem] rounded-full bg-moss/[0.05] blur-3xl" />
+      </Parallax>
       <div className="relative mx-auto max-w-6xl">
         <SectionHead index="03" kicker="What you get">
           Everything a good neighbor would tell you, <em className="italic">written down</em>.
@@ -61,7 +61,7 @@ export default function Features() {
           ))}
         </div>
 
-        <Reveal delay={120}>
+        <Reveal delay={120} from="blur">
           <p className="mt-10 max-w-2xl text-sm leading-relaxed text-ink-soft">
             The wildlife panel leans on the <span className="font-medium text-ink">iNaturalist</span> community's
             observations; the plant helper is powered by <span className="font-medium text-ink">Gemini</span>.

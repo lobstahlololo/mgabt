@@ -25,10 +25,22 @@ function LeafMark() {
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('#top')
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24)
+      // Track which section is currently in view for the pill's active state
+      let current = '#top'
+      for (const l of links) {
+        const el = document.getElementById(l.href.slice(1))
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) {
+          current = l.href
+        }
+      }
+      setActive(current)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -58,7 +70,11 @@ export default function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-full px-4 py-2 text-sm font-medium text-white/70 transition-colors hover:text-white"
+              className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
+                active === l.href
+                  ? 'bg-white/10 text-white'
+                  : 'text-white/70 hover:bg-white/5 hover:text-white'
+              }`}
             >
               {l.label}
             </a>
@@ -120,9 +136,9 @@ export default function Nav() {
                 transitionDelay: open ? `${100 + i * 60}ms` : '0ms',
                 transitionTimingFunction: 'cubic-bezier(0.77, 0, 0.18, 1)',
               }}
-              className={`text-3xl font-medium text-white/90 transition-all duration-500 sm:text-4xl ${
-                open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-              }`}
+              className={`text-3xl font-medium transition-all duration-500 sm:text-4xl ${
+                active === l.href ? 'text-moss' : 'text-white/90'
+              } ${open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
             >
               {l.label}
             </a>

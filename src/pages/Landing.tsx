@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
+import ScrollProgress from '../components/ScrollProgress'
 import Problem from '../sections/Problem'
 import HowItWorks from '../sections/HowItWorks'
 import Features from '../sections/Features'
@@ -148,12 +149,51 @@ function SpotlightReveal() {
 }
 
 export default function Landing() {
+  const gridWrapRef = useRef<HTMLDivElement>(null)
+  const bgWrapRef = useRef<HTMLDivElement>(null)
+  const wordWrapRef = useRef<HTMLDivElement>(null)
+  const overlayRef = useRef<HTMLImageElement>(null)
+  const videoWrapRef = useRef<HTMLDivElement>(null)
+  const cueRef = useRef<HTMLDivElement>(null)
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
+  // Scroll-out choreography: as the hero leaves the viewport each layer drifts at
+  // its own speed and fades — parallax on the way down to the next section.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const tick = () => {
+      const raw = window.scrollY / window.innerHeight
+      const p = Math.min(Math.max(raw, 0), 1)
+      const ease = 1 - (1 - p) * (1 - p)
+
+      if (gridWrapRef.current) {
+        gridWrapRef.current.style.transform = `translate3d(0, ${ease * 150}px, 0)`
+        gridWrapRef.current.style.opacity = `${0.1 * (1 - ease)}`
+      }
+      if (bgWrapRef.current) {
+        bgWrapRef.current.style.transform = `scale(${1 + ease * 0.1}) translate3d(0, ${ease * 48}px, 0)`
+        bgWrapRef.current.style.opacity = `${1 - ease * 0.35}`
+      }
+      if (wordWrapRef.current) {
+        wordWrapRef.current.style.transform = `translate3d(0, ${ease * 120}px, 0) scale(${1 + ease * 0.05})`
+        wordWrapRef.current.style.opacity = `${1 - ease}`
+      }
+      if (overlayRef.current) overlayRef.current.style.opacity = `${1 - ease * 0.6}`
+      if (videoWrapRef.current) videoWrapRef.current.style.opacity = `${1 - ease}`
+      if (cueRef.current) cueRef.current.style.opacity = `${Math.max(0, 1 - p * 2)}`
+      raf = requestAnimationFrame(tick)
+    }
+    tick()
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
   return (
     <div className="grain bg-paper text-ink">
+      <ScrollProgress />
       <Nav />
       <main>
         {/* Layers 1–5 — full-viewport hero */}
@@ -161,28 +201,49 @@ export default function Landing() {
           id="top"
           className="font-helvetica-neue relative h-screen w-full overflow-hidden bg-black"
         >
-          <GridLayer />
+          <div ref={gridWrapRef} className="absolute inset-0 z-0 will-change-transform">
+            <GridLayer />
+          </div>
+
+          <div ref={bgWrapRef} className="absolute inset-0 z-10 will-change-transform">
+            <div
+              className="hero-fade absolute inset-0 bg-cover bg-center bg-no-repeat"
+              style={{ backgroundImage: `url("${BG_IMAGE_1}")` }}
+              aria-hidden="true"
+            />
+          </div>
 
           <div
-            className="absolute inset-0 z-10 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url("${BG_IMAGE_1}")` }}
-            aria-hidden="true"
-          />
-
-          <div className="absolute inset-x-0 top-20 z-20 text-center sm:top-28 md:top-32">
-            <h1 className="font-instrument-serif whitespace-nowrap text-[4.5rem] uppercase leading-[0.9] text-white xs:text-[5.5rem] sm:text-[10rem] md:text-[13rem] lg:text-[16rem]">
+            ref={wordWrapRef}
+            className="absolute inset-x-0 top-20 z-20 text-center will-change-transform sm:top-28 md:top-32"
+          >
+            <h1 className="hero-word font-instrument-serif whitespace-nowrap text-[4.5rem] uppercase leading-[0.9] text-white xs:text-[5.5rem] sm:text-[10rem] md:text-[13rem] lg:text-[16rem]">
               MicroGrow
             </h1>
           </div>
 
           <img
+            ref={overlayRef}
             src={OVERLAY_IMAGE}
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-[25] h-full w-full object-cover"
           />
 
-          <SpotlightReveal />
+          <div ref={videoWrapRef} className="absolute inset-0 z-30">
+            <SpotlightReveal />
+          </div>
+
+          {/* Scroll cue — invites the visitor down into the story */}
+          <div
+            ref={cueRef}
+            className="pointer-events-none absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-3"
+          >
+            <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-white/50">Scroll</span>
+            <span className="relative block h-10 w-px overflow-hidden bg-white/20" aria-hidden="true">
+              <span className="hero-cue-dot absolute left-0 top-0 h-3 w-px bg-moss" />
+            </span>
+          </div>
         </section>
 
         <Problem />

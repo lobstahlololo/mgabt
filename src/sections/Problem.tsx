@@ -1,4 +1,5 @@
 import Reveal from '../components/Reveal'
+import Parallax from '../components/Parallax'
 import SectionHead from '../components/SectionHead'
 import { SlopeGlyph, WallGlyph, WindGlyph } from '../components/glyphs'
 
@@ -23,10 +24,9 @@ const shifters = [
 export default function Problem() {
   return (
     <section id="why" className="relative overflow-hidden border-t border-white/5 bg-paper-2 px-5 py-24 sm:px-8 sm:py-32">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-12%] top-16 h-[26rem] w-[26rem] rounded-full bg-moss/[0.06] blur-3xl"
-      />
+      <Parallax speed={0.06} className="pointer-events-none absolute right-[-12%] top-16">
+        <div aria-hidden="true" className="h-[26rem] w-[26rem] rounded-full bg-moss/[0.06] blur-3xl" />
+      </Parallax>
       <div className="relative mx-auto max-w-6xl">
         <SectionHead index="01" kicker="Why micro-climate matters">
           A frost date is a county-wide <em className="italic">rumor</em>.
@@ -45,7 +45,7 @@ export default function Problem() {
               soil. What comes out is a set of planting windows that hold up on your ground, not on a map.
             </p>
           </Reveal>
-          <Reveal delay={120}>
+          <Reveal delay={120} from="blur">
             <blockquote className="border-l-2 border-moss pl-6 font-display text-2xl italic leading-snug text-ink sm:text-3xl">
               “Two gardens four hundred yards apart can be a fortnight apart when frost arrives. The difference is never
               in the calendar — it's in the ground.”

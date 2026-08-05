@@ -1,15 +1,19 @@
 import Reveal from '../components/Reveal'
+import Parallax from '../components/Parallax'
 import Sprig from '../components/Sprig'
 
 export default function Cta() {
   return (
     <section id="cta" className="relative overflow-hidden border-t border-white/5 bg-soil px-5 py-28 text-cream sm:px-8 sm:py-36">
-      <Sprig className="pointer-events-none absolute -left-10 -top-14 h-56 w-44 -rotate-12 text-moss/30" />
-      <Sprig className="pointer-events-none absolute -bottom-16 -right-8 h-56 w-44 rotate-[150deg] text-moss/25" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-moss/[0.08] blur-3xl"
-      />
+      <Parallax speed={0.1} className="pointer-events-none absolute -left-10 -top-14">
+        <Sprig className="h-56 w-44 -rotate-12 text-moss/30" />
+      </Parallax>
+      <Parallax speed={-0.07} className="pointer-events-none absolute -bottom-16 -right-8">
+        <Sprig className="h-56 w-44 rotate-[150deg] text-moss/25" />
+      </Parallax>
+      <Parallax speed={0.04} className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div aria-hidden="true" className="h-[32rem] w-[32rem] rounded-full bg-moss/[0.08] blur-3xl" />
+      </Parallax>
 
       <Reveal className="relative mx-auto max-w-3xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-moss">Your turn</p>
