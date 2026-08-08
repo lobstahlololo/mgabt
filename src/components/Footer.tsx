@@ -10,7 +10,6 @@ export default function Footer() {
         </div>
         <div className="flex flex-col gap-2 text-sm text-ink-soft md:items-end">
           <span>Plant with the weather, not the calendar.</span>
-          <span>© {new Date().getFullYear()} MicroGrow</span>
         </div>
       </div>
     </footer>
